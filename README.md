@@ -25,3 +25,8 @@ Este é um projeto [Next.js](https://nextjs.org) gerado a partir de [`create-nex
 9. Abra [http://localhost:3000](http://localhost:3000) com o seu browser 
 10. Explore a aplicação, páginas e componentes.
 11. 11. Dê commit e push às alterações que fez
+
+
+# API Jokes
+
+https://github.com/15Dkatz/official_joke_api
