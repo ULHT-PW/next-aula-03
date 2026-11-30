@@ -1,4 +1,10 @@
 // models/interfaces.ts
+export interface Joke {
+  "id": number,
+  "type": string,
+  "setup": string,
+  "punchline": string
+}
 
 export interface Geo {
   lat: string;
