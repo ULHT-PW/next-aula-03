@@ -6,6 +6,12 @@ export interface Joke {
   "punchline": string
 }
 
+export interface Amigo {
+  id: number, 
+  nome: string, 
+  idade: number 
+}
+
 export interface Geo {
   lat: string;
   lng: string;
