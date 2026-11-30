@@ -29,6 +29,8 @@ Este é um projeto [Next.js](https://nextjs.org) gerado a partir de [`create-nex
 
 # API Jokes
 
-https://jokes.pw.deisi.ulusofona.pt/api/jokes
+openapi documentation: https://jokes.pw.deisi.ulusofona.pt/api/docs
 
-https://jokes.pw.deisi.ulusofona.pt/api/jokes/3
+endpoints:
+* https://jokes.pw.deisi.ulusofona.pt/api/jokes
+* https://jokes.pw.deisi.ulusofona.pt/api/jokes/3
