@@ -1,5 +1,15 @@
 // models/interfaces.ts
 
+
+export interface JokeInterface {
+    id: number,
+    type: string,
+    setup: string,
+    punchline: string
+}
+
+
+
 export interface Geo {
   lat: string;
   lng: string;
