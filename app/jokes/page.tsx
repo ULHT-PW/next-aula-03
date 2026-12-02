@@ -2,7 +2,7 @@
 
 import { Joke } from '@/models/interfaces'
 import useSWR from 'swr'
-import {useState, useEffect} from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 
 
@@ -11,13 +11,14 @@ import Link from 'next/link'
 
 function fetcher(url: string) {
   return fetch(url)
-  .then(res => {
-    if(!res.ok) {
-      throw new Error("erro ao buscar dados")
+    .then(res => {
+      if (!res.ok) {
+        throw new Error("erro ao buscar dados")
+      }
+      return res.json()
     }
-    return res.json()}
-  )
-} 
+    )
+}
 
 export default function JokesPage() {
 
@@ -28,44 +29,44 @@ export default function JokesPage() {
   const [filteredJokes, setFilteredJokes] = useState<Joke[]>([])
 
 
-    //
-    // Obter dados
+  //
+  // Obter dados
 
-    const url = 'https://jokes.pw.deisi.ulusofona.pt/api/jokes'
+  const url = 'https://jokes.pw.deisi.ulusofona.pt/api/jokes'
 
-    const{data:jokes, error, isLoading} = useSWR<Joke[]>(url, fetcher)
+  const { data: jokes, error, isLoading } = useSWR<Joke[]>(url, fetcher)
 
   // 
   // Efeitos
 
-  useEffect(()=>{
-    if(!jokes) return
+  useEffect(() => {
+    if (!jokes) return
     setFilteredJokes(jokes?.filter(joke => joke.type === type))
   }, [jokes, type])
 
   // 
   // Renderizacao
 
-  if(error) return <p>erro {error.message}</p>
-  if(isLoading) return <p>esta a carregar</p>
-  if(!filteredJokes) return <p>sem dados</p>
+  if (error) return <p>erro {error.message}</p>
+  if (isLoading) return <p>esta a carregar</p>
+  if (!filteredJokes) return <p>sem dados</p>
 
   return (
     <div>
       <h2>{type} jokes</h2>
 
-      <button 
+      <button
         className="m-2 py-2 px-4 bg-blue-500 hover:bg-blue-600 active:bg-blue-700 rounded-2xl"
-        onClick={()=> setType("programming")}
+        onClick={() => setType("programming")}
       >
-          Programming Jokes
+        Programming Jokes
       </button>
 
-      <button 
+      <button
         className="m-2 py-2 px-4 bg-blue-500 hover:bg-blue-600 active:bg-blue-700 rounded-2xl"
-        onClick={()=> setType("dad")}
+        onClick={() => setType("dad")}
       >
-          Dad Jokes
+        Dad Jokes
       </button>
 
       {filteredJokes.map(joke => (
